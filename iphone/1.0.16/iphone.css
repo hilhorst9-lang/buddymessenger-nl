@@ -1,0 +1,9 @@
+/* alleen op iPhone en iPad (Buddy in de browser) */
+html.iphone, html.iphone body { height: 100%; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
+html.iphone body { position: fixed; inset: 0; height: var(--hoogte, 100%); padding: env(safe-area-inset-top) env(safe-area-inset-right) var(--onder, env(safe-area-inset-bottom)) env(safe-area-inset-left); box-sizing: border-box; }
+html.iphone.toetsen { --onder: 0px; }
+html.iphone :is(input:not([type=checkbox],[type=radio],[type=range],[type=color]), textarea, select, [contenteditable]) { font-size: 16px !important; } /* kleiner: dan zoomt Safari in bij het typen */
+html.iphone :is(.pop, .viewer) { max-height: var(--hoogte, 100dvh); }
+html.iphone :is(button, .ct, .k4) { touch-action: manipulation; }
+.webmeld { box-sizing: border-box; max-width: 420px; margin: 12vh auto 0; padding: 0 24px; font: 16px/1.5 system-ui, sans-serif; text-align: center; color: #123; } .webmeld img { width: 96px; } .webmeld a { display: inline-block; margin-top: 12px; padding: 10px 18px; border-radius: 8px; background: #1b6fb5; color: #fff; text-decoration: none; }
+.stappen { margin: 8px 0; padding-left: 22px; } .stappen li { margin: 6px 0; }
