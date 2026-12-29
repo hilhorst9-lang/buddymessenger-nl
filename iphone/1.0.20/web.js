@@ -20,6 +20,7 @@
     if (Notification.permission === 'default') await Notification.requestPermission(); if (Notification.permission !== 'granted') return null; const pm = (await sw).pushManager, key = Uint8Array.from(atob(vapid.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
     let s = await pm.getSubscription(); if (s && String(new Uint8Array(s.options.applicationServerKey || [])) !== String(key)) { await s.unsubscribe(); s = null; } s ||= await pm.subscribe({ userVisibleOnly: true, applicationServerKey: key }); const j = s.toJSON(); return { url: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth };
   };
+  W.badge = n => { try { (n ? navigator.setAppBadge?.(n) : navigator.clearAppBadge?.())?.catch(() => {}); } catch {} }; // cijfer op het pictogram
   W.uit = async () => { await (await (await sw).pushManager.getSubscription())?.unsubscribe(); };
   W.opruimen = async conv => { if (sw) for (const n of await (await sw).getNotifications()) if (!conv || n.data?.conv === conv) n.close(); };
   if (sw) navigator.serviceWorker.addEventListener('message', e => { if (e.data?.conv && window.openConv) window.openConv(e.data.conv); });
