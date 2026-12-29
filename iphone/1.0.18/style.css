@@ -265,3 +265,8 @@ html.k-aero body:not(.nat) .hd small{color:var(--txt)}html.k-dk body:not(.nat) .
 @media(max-width:720px){.gbalk{flex-wrap:wrap}.gbalk>img{flex:none}.gbalk>.grow{flex:1 1 calc(100% - 40px)!important}.gbalk .btn{flex:1}}
 
 .uitnb{margin:4px 0 10px;padding:8px 10px;border:1px solid #e0c65a;border-radius:6px;background:#fff8d6;color:#443800;text-align:left}
+
+/* samen tekenen, hoedjes en hok */
+.vel{display:block;width:100%;aspect-ratio:10/7;border:1px solid var(--line);border-radius:6px;background:#fff;touch-action:none;cursor:crosshair}.velrij{flex-wrap:wrap;justify-content:space-between;margin-top:8px}.velkl{display:flex;gap:4px;align-items:center;flex-wrap:wrap}.velkl button{width:26px;height:26px;padding:0;border:1px solid #0005;border-radius:50%;cursor:pointer}.velkl button.on{outline:2px solid var(--c3);outline-offset:1px}.velkl .gum{width:auto;padding:0 8px;border-radius:13px;background:#fff;color:#222;font-size:12px}.velkl .dik{display:grid;place-items:center;background:#fff}.velkl .dik i{display:block;border-radius:50%;background:#222}.velact{flex-wrap:wrap}
+.dbeeld.hok{background-size:cover;background-position:center bottom;border-radius:10px}.dbeeld.duo{display:flex;justify-content:center;align-items:flex-end;gap:12px;padding-top:26px}.dbeeld.duo .dsvg{width:42%;max-width:130px}.hokje{display:block;width:64px;height:44px;border-radius:6px;background:#8882 center bottom/cover}.dkeus button small{display:block;font-size:11px;opacity:.8}.dkeus button:disabled{opacity:.5}
+.duitleg{list-style:none;margin:0;padding:0;display:grid;gap:8px}

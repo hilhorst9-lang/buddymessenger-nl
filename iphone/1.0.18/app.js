@@ -126,7 +126,7 @@ function signedOut() { localStorage.removeItem('token'); const w = ws; ws = null
 const logout = async () => { try { await api('logout'); } catch {} signedOut(); };
 
 const EV = {
-  ...Object.fromEntries(['react', 'poll', 'cup', 'kijk', 'plek', 'gast'].map(k => [k, m => X.EV[k](m)])), ...Object.fromEntries(['msg.upd', 'dier', 'quiz', 'gbel', 'gbel.ring', 'gbel.signal'].map(k => [k, m => Y.EV[k](m)])),
+  ...Object.fromEntries(['react', 'poll', 'cup', 'kijk', 'plek', 'gast'].map(k => [k, m => X.EV[k](m)])), ...Object.fromEntries(['msg.upd', 'dier', 'dier.gast', 'vel', 'quiz', 'gbel', 'gbel.ring', 'gbel.signal'].map(k => [k, m => Y.EV[k](m)])),
   uitn(m) { if (!CHATWIN) { sound('mail'); toast({ conv: m.conv, user: { name: m.naam, avatar: 'std:1', status: 'online' }, text: 'doet mee via jouw uitnodiging' }); } },
   reports(m) { S.reports = m.n; S.vragen = m.v; renderMain(); },
   ready(m) {
@@ -155,7 +155,7 @@ const EV = {
   'call.accepted'(m) { chats.forEach(c => c.callAccepted(m)); }, 'call.taken'(m) { if (m.sid !== S.sid) chats.forEach(c => c.callOver(m.id, '')); }, 'call.end'(m) { chats.forEach(c => c.callOver(m.id, m.reason)); }, 'call.signal'(m) { chats.forEach(c => c.signal(m)); },
 };
 const SPELEV = ['ready', 'r', 'me', 'contacts', 'presence', 'game', 'conv.gone'], handle = m => { if (!SPELWIN || SPELEV.includes(m.t)) EV[m.t]?.(m); }, quiet = () => !['busy', 'phone'].includes(S.me.status);
-const preview = m => ({ text: m.body.text, nudge: 'heeft je een duwtje gegeven!', wink: WINKS[m.body.wink]?.[2] || 'heeft een knipoog gestuurd', image: m.body.bg ? 'wil een achtergrond met je delen' : 'heeft een foto gestuurd', ink: 'heeft een tekening gestuurd', voice: 'heeft een spraakbericht gestuurd', file: `wil je ${m.body.name} sturen`, game: `nodigt je uit voor ${m.body.name}`, poll: `vraagt: ${m.body.q}`, cup: `begint een toernooi ${m.body.name}`, kijk: 'wil samen met je YouTube kijken', capsule: 'heeft een capsule begraven', dier: `heeft ${m.body.naam} in huis gehaald. Zorg er samen voor!`, quiz: `begint een quiz: ${m.body.naam}` })[m.kind] || '';
+const preview = m => ({ text: m.body.text, nudge: 'heeft je een duwtje gegeven!', wink: WINKS[m.body.wink]?.[2] || 'heeft een knipoog gestuurd', image: m.body.bg ? 'wil een achtergrond met je delen' : 'heeft een foto gestuurd', ink: 'heeft een tekening gestuurd', vel: 'is aan het tekenen. Teken je mee?', voice: 'heeft een spraakbericht gestuurd', file: `wil je ${m.body.name} sturen`, game: `nodigt je uit voor ${m.body.name}`, poll: `vraagt: ${m.body.q}`, cup: `begint een toernooi ${m.body.name}`, kijk: 'wil samen met je YouTube kijken', capsule: 'heeft een capsule begraven', dier: `heeft ${m.body.naam} in huis gehaald. Zorg er samen voor!`, quiz: `begint een quiz: ${m.body.naam}` })[m.kind] || '';
 const toastEl = (d, close) => h('div.toast', { onclick: () => close(true) }, h('div.tt', {}, h('img', { src: logo, alt: '' }), h('span', {}, 'Buddy Messenger'), h('button', { title: 'Sluiten', onclick: e => { e.stopPropagation(); close(false); } }, '✕')), h('div.tb', {}, pic(d.user), h('div', {}, h('b', {}, rich(d.name)), h('br'), rich(d.text))));
 function toast(d) {
   d = { name: nameOf(d.user), user: { avatar: d.user.avatar, status: d.user.status }, text: (d.text || '').slice(0, 160), conv: d.conv || 0 }; if (N) return N.toast(d);
