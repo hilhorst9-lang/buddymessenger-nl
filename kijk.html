@@ -1,5 +1,5 @@
 <!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Samen kijken - Buddy Messenger</title>
-<style>html,body{margin:0;height:100%;background:#000;color:#fff;font:15px Segoe UI,Roboto,sans-serif}#p,iframe{position:absolute;inset:0;width:100%;height:100%;border:0}#t{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px}</style></head><body><div id="p"></div><div id="t" hidden></div>
+<style>html,body{margin:0;height:100%;background:#000;color:#fff;font:15px Segoe UI,Roboto,sans-serif}#p,iframe{position:absolute;inset:0;width:100%;height:100%;border:0}#t[hidden]{display:none!important}#t{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px}</style></head><body><div id="p"></div><div id="t" hidden></div>
 <script>
 // YouTube-speler voor "Samen kijken" in Buddy Messenger. De app zegt waar de video moet zijn; doet de kijker zelf iets, dan gaat dat terug naar de app.
 var q=new URLSearchParams(location.search),v=q.get('v')||'',los=q.get('los')==='1',p,doel=null,eigen=null,stil=0,goed=0,T=document.getElementById('t');
