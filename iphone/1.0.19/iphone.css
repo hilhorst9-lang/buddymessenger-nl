@@ -2,6 +2,9 @@
 html.iphone, html.iphone body { height: 100%; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
 html.iphone body { position: fixed; inset: 0; height: var(--hoogte, 100%); padding: env(safe-area-inset-top) env(safe-area-inset-right) var(--onder, env(safe-area-inset-bottom)) env(safe-area-inset-left); box-sizing: border-box; }
 html.iphone.toetsen { --onder: 0px; }
+/* vensters krimpen mee met het toetsenbord */
+html.iphone #layer > .shade:not(.los) { bottom: auto; height: var(--hoogte, 100%); padding: max(12px, env(safe-area-inset-top)) 12px max(12px, var(--onder, env(safe-area-inset-bottom))); }
+html.iphone.toetsen #layer > .shade:not(.los) { padding-bottom: 6px; } html.iphone.toetsen .dlg .acts { padding-block: 5px; }
 html.iphone :is(input:not([type=checkbox],[type=radio],[type=range],[type=color]), textarea, select, [contenteditable]) { font-size: 16px !important; } /* kleiner: dan zoomt Safari in bij het typen */
 html.iphone :is(.pop, .viewer) { max-height: var(--hoogte, 100dvh); }
 html.iphone :is(button, .ct, .k4) { touch-action: manipulation; }
